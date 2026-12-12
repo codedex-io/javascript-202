@@ -6,13 +6,13 @@ const apodContainer = document.getElementById("apod-container");
 
 /* 
 function fetchAPOD(date) {
-  const url = `https://api.nasa.gov/planetary/apod?date=${date}&api_key=DEMO_KEY`;
+  const url = `https://science.nasa.gov/wp-json/wp/v2/apod-basic/${date}`;
   
   fetch(url)
     .then((response) => response.json())
     .then((data) => {
       apodContainer.innerHTML = `
-        <img id="apod-image" src="${data.url}" alt="${data.title}" width="600">
+        <img id="apod-image" src="${data.hdurl}" alt="${data.title}" width="600">
         <div id="apod-info">
           <h2 id="apod-title">${data.title}</h2>
           <p>${data.explanation}</p>
@@ -29,7 +29,7 @@ function fetchAPOD(date) {
 // Alternative solution with async/await:
 const fetchAPOD = async (date) => {
 
-  const url = `https://api.nasa.gov/planetary/apod?date=${date}&api_key=DEMO_KEY`;
+  const url = `https://science.nasa.gov/wp-json/wp/v2/apod-basic/${date}`;
   const response = await fetch(url);
   
   if (!response.ok) {
@@ -39,7 +39,7 @@ const fetchAPOD = async (date) => {
   
   const data = await response.json();
   apodContainer.innerHTML = `
-    <img id="apod-image" src="${data.url}" alt="${data.title}" width="600">
+    <img id="apod-image" src="${data.hdurl}" alt="${data.title}" width="600">
     <div id="apod-info">
       <h2 id="apod-title">${data.title}</h2>
       <p>${data.explanation}</p>
@@ -61,6 +61,7 @@ document
       apodContainer.innerHTML = "";
     } else {
       errorMessage.textContent = "";
-      fetchAPOD(birthday);
+      // NASA's API needs the date as YYMMDD, so 2014-11-06 becomes 141106
+      fetchAPOD(birthday.split("-").join("").slice(2));
     }
   });
